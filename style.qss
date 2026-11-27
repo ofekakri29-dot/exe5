@@ -111,3 +111,23 @@ QPushButton#about_button {
     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
                                       stop: 0 #94a3b8, stop: 1 #475569);
 }
+
+/* ---------- graph window ---------- */
+QPushButton#export_button {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #22c55e, stop: 1 #15803d);
+}
+
+QPushButton#small_button {
+    background: white;
+    color: #1e3a8a;
+    border: 1px solid #1e3a8a;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+QPushButton#small_button:hover {
+    background: #dbeafe;
+}

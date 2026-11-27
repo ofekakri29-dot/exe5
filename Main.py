@@ -3,6 +3,9 @@ from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QSlid
                                QVBoxLayout, QHBoxLayout)
 from PySide6.QtCore import Qt
 
+from About import AboutWindow
+from GraphWindow import GraphWindow
+
 
 class HeatTransfer(QWidget):
 
@@ -11,6 +14,8 @@ class HeatTransfer(QWidget):
         # add other window variables here
         # add other needed variables
         # initialize the timer
+        self.about_window = AboutWindow()
+        self.graph_window = GraphWindow(self)
         self.setupUI()
 
     def setupUI(self):
@@ -252,10 +257,14 @@ class HeatTransfer(QWidget):
         pass
 
     def open_graph_window(self):
-        pass
+        self.graph_window.show()
 
     def open_about_window(self):
-        pass
+        self.about_window.show()
+
+    def closeEvent(self, event):
+        self.graph_window.close()
+        self.about_window.close()
 
 
 if __name__ == '__main__':
