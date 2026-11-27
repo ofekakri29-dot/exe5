@@ -1,0 +1,113 @@
+/* ---------- the whole window ---------- */
+QWidget {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #f8fafc, stop: 1 #e2e8f0);
+    color: #1e293b;
+    font-size: 13px;
+}
+
+/* labels sit on the window background */
+QLabel, QCheckBox {
+    background: transparent;
+}
+
+/* ---------- titles ---------- */
+QLabel#title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    padding: 8px;
+}
+
+QLabel#body_name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #334155;
+    padding: 4px;
+}
+
+QLabel#temperature_value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #b91c1c;
+}
+
+/* ---------- the two bodies ---------- */
+QLabel#body_box {
+    border: 3px solid #475569;
+    border-radius: 14px;
+}
+
+/* ---------- number fields and lists ---------- */
+QDoubleSpinBox, QSpinBox, QComboBox {
+    background-color: white;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 4px 6px;
+    min-width: 110px;
+}
+
+QDoubleSpinBox:focus, QSpinBox:focus, QComboBox:focus {
+    border: 2px solid #2563eb;
+}
+
+QDoubleSpinBox:disabled, QSpinBox:disabled, QComboBox:disabled {
+    background-color: #e2e8f0;
+    color: #94a3b8;
+}
+
+/* ---------- sliders ---------- */
+QSlider::groove:horizontal {
+    height: 8px;
+    border-radius: 4px;
+    background: qlineargradient(x1: 0, y1: 0, x2: 1, y2: 0,
+                                stop: 0 #3b82f6, stop: 0.5 #f59e0b, stop: 1 #dc2626);
+}
+
+QSlider::handle:horizontal {
+    background: white;
+    border: 2px solid #1e293b;
+    width: 18px;
+    margin: -6px 0px;
+    border-radius: 9px;
+}
+
+QSlider:disabled {
+    background: transparent;
+}
+
+/* ---------- buttons ---------- */
+QPushButton {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #3b82f6, stop: 1 #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background-color: #1e40af;
+}
+
+QPushButton:pressed {
+    background-color: #1e3a8a;
+}
+
+/* the Start / Stop button: green when ready, red while running */
+QPushButton#start_stop_button {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #22c55e, stop: 1 #15803d);
+}
+
+QPushButton#start_stop_button:checked {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #ef4444, stop: 1 #b91c1c);
+}
+
+QPushButton#about_button {
+    background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,
+                                      stop: 0 #94a3b8, stop: 1 #475569);
+}
