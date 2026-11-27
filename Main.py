@@ -17,6 +17,8 @@ class HeatTransfer(QWidget):
         self.about_window = AboutWindow()
         self.graph_window = GraphWindow(self)
         self.setupUI()
+        self.left_temperature_changed()
+        self.right_temperature_changed()
 
     def setupUI(self):
         self.setWindowTitle('Heat Transfer Simulation')
@@ -236,10 +238,18 @@ class HeatTransfer(QWidget):
         return row
 
     def left_temperature_changed(self):
-        pass
+        temperature = self.left_temperature_slider.value()
+        self.left_temperature_value.setText(f"{temperature:.2f} °C")
+        red = int(255 * temperature / 200)
+        blue = 255 - red
+        self.left_body_box.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def right_temperature_changed(self):
-        pass
+        temperature = self.right_temperature_slider.value()
+        self.right_temperature_value.setText(f"{temperature:.2f} °C")
+        red = int(255 * temperature / 200)
+        blue = 255 - red
+        self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def left_material_changed(self):
         pass
