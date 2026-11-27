@@ -5,6 +5,7 @@ from PySide6.QtCore import Qt, QTimer
 
 from About import AboutWindow
 from GraphWindow import GraphWindow
+from Body import Body
 
 
 class HeatTransfer(QWidget):
@@ -261,7 +262,28 @@ class HeatTransfer(QWidget):
         pass
 
     def start_stop_button_method(self):
-        pass
+        if self.start_stop_button.isChecked():
+
+            self.left_body = Body(
+                self.left_mass_input.value(),
+                self.left_heat_capacity_input.value(),
+                self.left_temperature_slider.value()
+            )
+
+            self.right_body = Body(
+                self.right_mass_input.value(),
+                self.right_heat_capacity_input.value(),
+                self.right_temperature_slider.value()
+            )
+
+            self.elapsed_time = 0
+            self.elapsed_time_value.setText("0.0 s")
+            self.start_stop_button.setText("Stop")
+            self.timer.start(self.speed_input.value())
+
+        else:
+            self.timer.stop()
+            self.start_stop_button.setText("Start")
 
     def timer_method(self):
         pass
