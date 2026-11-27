@@ -50,7 +50,6 @@ class GraphWindow(QWidget):
         self.canvas.setMinimumSize(600, 400)
         self.ax = self.figure.add_subplot()
 
-        # matplotlib's toolbar is used only for its functions: zoom, reset and save
         self.toolbar = NavigationToolbar2QT(self.canvas, self)
         self.toolbar.hide()
         self.toolbar.zoom()

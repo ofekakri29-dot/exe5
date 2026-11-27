@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QSlider,
                                QDoubleSpinBox, QSpinBox, QComboBox, QCheckBox,
                                QVBoxLayout, QHBoxLayout)
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 
 from About import AboutWindow
 from GraphWindow import GraphWindow
@@ -11,9 +11,12 @@ class HeatTransfer(QWidget):
 
     def __init__(self):
         super().__init__()
-        # add other window variables here
-        # add other needed variables
-        # initialize the timer
+        self.left_body = None
+        self.right_body = None
+        self.elapsed_time = 0
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
+
         self.about_window = AboutWindow()
         self.graph_window = GraphWindow(self)
         self.setupUI()
