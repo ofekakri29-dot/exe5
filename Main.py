@@ -1,16 +1,264 @@
-from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QSlider,
+                               QDoubleSpinBox, QSpinBox, QComboBox, QCheckBox,
+                               QVBoxLayout, QHBoxLayout)
+from PySide6.QtCore import Qt
+
 
 class HeatTransfer(QWidget):
 
     def __init__(self):
         super().__init__()
+        # add other window variables here
+        # add other needed variables
+        # initialize the timer
         self.setupUI()
 
     def setupUI(self):
-        self.setWindowTitle("Heat Transfer")
-        self.setGeometry(100,100,650,400)
+        self.setWindowTitle('Heat Transfer Simulation')
+        self.setGeometry(100, 100, 900, 600)
 
-if __name__ == "__main__":
+        self.title_label = QLabel('Heat Transfer Between Two Bodies')
+        self.title_label.setObjectName('title')
+        self.title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        # ----- left body -----
+        self.left_name_label = QLabel('Body 1')
+        self.left_name_label.setObjectName('body_name')
+        self.left_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.left_body_box = QLabel()
+        self.left_body_box.setObjectName('body_box')
+        self.left_body_box.setMinimumSize(200, 140)
+        self.left_body_box.setStyleSheet('background-color: rgb(200, 200, 200);')
+
+        self.left_temperature_label = QLabel('Temperature:')
+        self.left_temperature_value = QLabel('150.00 °C')
+        self.left_temperature_value.setObjectName('temperature_value')
+
+        self.left_temperature_slider = QSlider(Qt.Orientation.Horizontal)
+        self.left_temperature_slider.setRange(0, 200)
+        self.left_temperature_slider.setValue(150)
+        self.left_temperature_slider.valueChanged.connect(self.left_temperature_changed)
+
+        self.left_material_label = QLabel('Material:')
+        self.left_material_combo = QComboBox()
+        self.left_material_combo.addItem('Custom')
+        self.left_material_combo.addItem('Aluminum')
+        self.left_material_combo.addItem('Copper')
+        self.left_material_combo.addItem('Iron')
+        self.left_material_combo.addItem('Water')
+        self.left_material_combo.currentTextChanged.connect(self.left_material_changed)
+
+        self.left_mass_label = QLabel('Mass:')
+        self.left_mass_input = QDoubleSpinBox()
+        self.left_mass_input.setRange(0.01, 1000)
+        self.left_mass_input.setDecimals(2)
+        self.left_mass_input.setValue(2)
+        self.left_mass_input.setSuffix(' kg')
+
+        self.left_heat_capacity_label = QLabel('Heat capacity:')
+        self.left_heat_capacity_input = QDoubleSpinBox()
+        self.left_heat_capacity_input.setRange(1, 10000)
+        self.left_heat_capacity_input.setDecimals(1)
+        self.left_heat_capacity_input.setValue(900)
+        self.left_heat_capacity_input.setSuffix(' J/kg°C')
+
+        self.left_heater_label = QLabel('Heater power:')
+        self.left_heater_input = QDoubleSpinBox()
+        self.left_heater_input.setRange(0, 5000)
+        self.left_heater_input.setDecimals(1)
+        self.left_heater_input.setValue(0)
+        self.left_heater_input.setSuffix(' W')
+
+        left_layout = QVBoxLayout()
+        left_layout.addWidget(self.left_name_label)
+        left_layout.addWidget(self.left_body_box)
+        left_layout.addLayout(self.make_row(self.left_temperature_label, self.left_temperature_value))
+        left_layout.addWidget(self.left_temperature_slider)
+        left_layout.addLayout(self.make_row(self.left_material_label, self.left_material_combo))
+        left_layout.addLayout(self.make_row(self.left_mass_label, self.left_mass_input))
+        left_layout.addLayout(self.make_row(self.left_heat_capacity_label, self.left_heat_capacity_input))
+        left_layout.addLayout(self.make_row(self.left_heater_label, self.left_heater_input))
+        left_layout.addStretch()
+
+        # ----- right body -----
+        self.right_name_label = QLabel('Body 2')
+        self.right_name_label.setObjectName('body_name')
+        self.right_name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.right_body_box = QLabel()
+        self.right_body_box.setObjectName('body_box')
+        self.right_body_box.setMinimumSize(200, 140)
+        self.right_body_box.setStyleSheet('background-color: rgb(200, 200, 200);')
+
+        self.right_temperature_label = QLabel('Temperature:')
+        self.right_temperature_value = QLabel('20.00 °C')
+        self.right_temperature_value.setObjectName('temperature_value')
+
+        self.right_temperature_slider = QSlider(Qt.Orientation.Horizontal)
+        self.right_temperature_slider.setRange(0, 200)
+        self.right_temperature_slider.setValue(20)
+        self.right_temperature_slider.valueChanged.connect(self.right_temperature_changed)
+
+        self.right_material_label = QLabel('Material:')
+        self.right_material_combo = QComboBox()
+        self.right_material_combo.addItem('Custom')
+        self.right_material_combo.addItem('Aluminum')
+        self.right_material_combo.addItem('Copper')
+        self.right_material_combo.addItem('Iron')
+        self.right_material_combo.addItem('Water')
+        self.right_material_combo.currentTextChanged.connect(self.right_material_changed)
+
+        self.right_mass_label = QLabel('Mass:')
+        self.right_mass_input = QDoubleSpinBox()
+        self.right_mass_input.setRange(0.01, 1000)
+        self.right_mass_input.setDecimals(2)
+        self.right_mass_input.setValue(1)
+        self.right_mass_input.setSuffix(' kg')
+
+        self.right_heat_capacity_label = QLabel('Heat capacity:')
+        self.right_heat_capacity_input = QDoubleSpinBox()
+        self.right_heat_capacity_input.setRange(1, 10000)
+        self.right_heat_capacity_input.setDecimals(1)
+        self.right_heat_capacity_input.setValue(385)
+        self.right_heat_capacity_input.setSuffix(' J/kg°C')
+
+        self.right_heater_label = QLabel('Heater power:')
+        self.right_heater_input = QDoubleSpinBox()
+        self.right_heater_input.setRange(0, 5000)
+        self.right_heater_input.setDecimals(1)
+        self.right_heater_input.setValue(0)
+        self.right_heater_input.setSuffix(' W')
+
+        right_layout = QVBoxLayout()
+        right_layout.addWidget(self.right_name_label)
+        right_layout.addWidget(self.right_body_box)
+        right_layout.addLayout(self.make_row(self.right_temperature_label, self.right_temperature_value))
+        right_layout.addWidget(self.right_temperature_slider)
+        right_layout.addLayout(self.make_row(self.right_material_label, self.right_material_combo))
+        right_layout.addLayout(self.make_row(self.right_mass_label, self.right_mass_input))
+        right_layout.addLayout(self.make_row(self.right_heat_capacity_label, self.right_heat_capacity_input))
+        right_layout.addLayout(self.make_row(self.right_heater_label, self.right_heater_input))
+        right_layout.addStretch()
+
+        # ----- simulation settings (middle) -----
+        self.settings_label = QLabel('Simulation')
+        self.settings_label.setObjectName('body_name')
+        self.settings_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.conductance_label = QLabel('Conductance:')
+        self.conductance_input = QDoubleSpinBox()
+        self.conductance_input.setRange(0.01, 1000)
+        self.conductance_input.setDecimals(2)
+        self.conductance_input.setValue(10)
+        self.conductance_input.setSuffix(' W/°C')
+
+        self.time_step_label = QLabel('Time step:')
+        self.time_step_input = QDoubleSpinBox()
+        self.time_step_input.setRange(0.01, 60)
+        self.time_step_input.setDecimals(2)
+        self.time_step_input.setValue(1)
+        self.time_step_input.setSuffix(' s')
+
+        self.speed_label = QLabel('Update every:')
+        self.speed_input = QSpinBox()
+        self.speed_input.setRange(10, 1000)
+        self.speed_input.setValue(50)
+        self.speed_input.setSuffix(' ms')
+
+        self.auto_stop_checkbox = QCheckBox('Stop automatically')
+        self.auto_stop_checkbox.setChecked(True)
+
+        self.auto_stop_label = QLabel('When difference below:')
+        self.auto_stop_input = QDoubleSpinBox()
+        self.auto_stop_input.setRange(0.01, 50)
+        self.auto_stop_input.setDecimals(2)
+        self.auto_stop_input.setValue(0.1)
+        self.auto_stop_input.setSuffix(' °C')
+
+        self.elapsed_time_label = QLabel('Elapsed time:')
+        self.elapsed_time_value = QLabel('0.0 s')
+        self.elapsed_time_value.setObjectName('temperature_value')
+
+        middle_layout = QVBoxLayout()
+        middle_layout.addWidget(self.settings_label)
+        middle_layout.addLayout(self.make_row(self.conductance_label, self.conductance_input))
+        middle_layout.addLayout(self.make_row(self.time_step_label, self.time_step_input))
+        middle_layout.addLayout(self.make_row(self.speed_label, self.speed_input))
+        middle_layout.addWidget(self.auto_stop_checkbox)
+        middle_layout.addLayout(self.make_row(self.auto_stop_label, self.auto_stop_input))
+        middle_layout.addLayout(self.make_row(self.elapsed_time_label, self.elapsed_time_value))
+        middle_layout.addStretch()
+
+        bodies_layout = QHBoxLayout()
+        bodies_layout.addLayout(left_layout)
+        bodies_layout.addLayout(middle_layout)
+        bodies_layout.addLayout(right_layout)
+
+        # ----- buttons -----
+        self.start_stop_button = QPushButton('Start')
+        self.start_stop_button.setObjectName('start_stop_button')
+        self.start_stop_button.setCheckable(True)
+        self.start_stop_button.clicked.connect(self.start_stop_button_method)
+
+        self.reset_button = QPushButton('Reset')
+        self.reset_button.clicked.connect(self.reset_button_method)
+
+        self.graph_button = QPushButton('Graphs')
+        self.graph_button.clicked.connect(self.open_graph_window)
+
+        self.about_button = QPushButton('About')
+        self.about_button.setObjectName('about_button')
+        self.about_button.clicked.connect(self.open_about_window)
+
+        buttons_layout = QHBoxLayout()
+        buttons_layout.addWidget(self.start_stop_button)
+        buttons_layout.addWidget(self.reset_button)
+        buttons_layout.addWidget(self.graph_button)
+        buttons_layout.addWidget(self.about_button)
+
+        main_layout = QVBoxLayout()
+        main_layout.addWidget(self.title_label)
+        main_layout.addLayout(bodies_layout)
+        main_layout.addStretch()
+        main_layout.addLayout(buttons_layout)
+        self.setLayout(main_layout)
+
+    def make_row(self, label, widget):
+        row = QHBoxLayout()
+        row.addWidget(label)
+        row.addWidget(widget)
+        return row
+
+    def left_temperature_changed(self):
+        pass
+
+    def right_temperature_changed(self):
+        pass
+
+    def left_material_changed(self):
+        pass
+
+    def right_material_changed(self):
+        pass
+
+    def start_stop_button_method(self):
+        pass
+
+    def timer_method(self):
+        pass
+
+    def reset_button_method(self):
+        pass
+
+    def open_graph_window(self):
+        pass
+
+    def open_about_window(self):
+        pass
+
+
+if __name__ == '__main__':
     app = QApplication()
     window = HeatTransfer()
     window.show()
