@@ -188,7 +188,7 @@ class HeatTransfer(QWidget):
         self.speed_input.setSuffix(' ms')
 
         self.auto_stop_checkbox = QCheckBox('Stop automatically')
-        self.auto_stop_checkbox.setChecked(True)
+        self.auto_stop_checkbox.setChecked(False)
 
         self.auto_stop_label = QLabel('When difference below:')
         self.auto_stop_input = QDoubleSpinBox()
@@ -357,7 +357,48 @@ class HeatTransfer(QWidget):
             self.elapsed_time_value.setText(f"Equilibrium reached: {self.elapsed_time:.1f} s")
 
     def reset_button_method(self):
-        pass
+        self.timer.stop()
+        self.start_stop_button.setChecked(False)
+        self.start_stop_button.setText("Start")
+
+        self.left_material_combo.setCurrentText("Custom")
+        self.right_material_combo.setCurrentText("Custom")
+
+        self.left_mass_input.setValue(2)
+        self.right_mass_input.setValue(1)
+
+        self.left_heat_capacity_input.setValue(900)
+        self.right_heat_capacity_input.setValue(385)
+
+        self.left_heater_input.setValue(0)
+        self.right_heater_input.setValue(0)
+
+        self.conductance_input.setValue(10)
+        self.time_step_input.setValue(1)
+        self.speed_input.setValue(50)
+
+        self.auto_stop_checkbox.setChecked(False)
+        self.auto_stop_input.setValue(0.1)
+
+        self.left_temperature_slider.setValue(150)
+        self.right_temperature_slider.setValue(20)
+
+        self.left_temperature_changed()
+        self.right_temperature_changed()
+
+        self.elapsed_time = 0
+        self.elapsed_time_value.setText("0.0 s")
+
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
+
+        self.experiment_number = 0
+
+        self.left_body = None
+        self.right_body = None
+
+        self.graph_window.clear_button_method()
 
     def open_graph_window(self):
         self.graph_window.show()

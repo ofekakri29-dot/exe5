@@ -19,6 +19,11 @@ Bonuses - Heat Transfer Simulation
 - Choosing a material: each body has a material list (Aluminum, Copper, Iron, Water).
   Choosing a material fills in its real heat capacity and locks the field, so the value
   always matches the material. Choosing "Custom" unlocks the field for manual input.
-- Automatic stop: when "Stop automatically" is checked, the simulation stops by itself once the
-  temperature difference between the bodies is smaller than the chosen limit (0.1 °C by default),
-  the Start/Stop button returns to "Start", and the window shows the time it took to reach equilibrium.
+- Automatic stop: the "Stop automatically" box is unchecked at the start, so by default the
+  simulation stops only with the Start/Stop button. When the box is checked, the simulation
+  stops by itself once the temperature difference between the bodies is smaller than the chosen
+  limit (0.1 °C by default), the Start/Stop button returns to "Start", and the window shows the
+  time it took to reach equilibrium.
+- Reset button: stops the simulation and returns everything to the starting state - all the
+  fields, sliders, colors, materials and settings, the elapsed time, the collected data,
+  the run counter and the graph.
