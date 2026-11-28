@@ -32,6 +32,13 @@ QLabel#temperature_value {
     color: #b91c1c;
 }
 
+/* the arrow that shows where the heat flows */
+QLabel#heat_arrow {
+    font-size: 44px;
+    font-weight: bold;
+    color: #ea580c;
+}
+
 /* ---------- the two bodies ---------- */
 QLabel#body_box {
     border: 3px solid #475569;

@@ -168,6 +168,11 @@ class HeatTransfer(QWidget):
         self.settings_label.setObjectName('body_name')
         self.settings_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
+        self.heat_arrow_label = QLabel('')
+        self.heat_arrow_label.setObjectName('heat_arrow')
+        self.heat_arrow_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.heat_arrow_label.setMinimumHeight(50)
+
         self.conductance_label = QLabel('Conductance:')
         self.conductance_input = QDoubleSpinBox()
         self.conductance_input.setRange(0.01, 1000)
@@ -212,6 +217,7 @@ class HeatTransfer(QWidget):
 
         middle_layout = QVBoxLayout()
         middle_layout.addWidget(self.settings_label)
+        middle_layout.addWidget(self.heat_arrow_label)
         middle_layout.addLayout(self.make_row(self.conductance_label, self.conductance_input))
         middle_layout.addLayout(self.make_row(self.time_step_label, self.time_step_input))
         middle_layout.addLayout(self.make_row(self.speed_label, self.speed_input))
@@ -370,6 +376,7 @@ class HeatTransfer(QWidget):
             self.experiment_number += 1
             self.elapsed_time_value.setText("0.0 s")
             self.heat_flow_value.setText("0.0 W")
+            self.heat_arrow_label.setText("")
 
             self.time_history = []
             self.body1_temp_history = []
@@ -401,6 +408,13 @@ class HeatTransfer(QWidget):
         I2 = sigma * (T1 - T2)
 
         self.heat_flow_value.setText(f"{abs(I1):.1f} W")
+
+        if I1 < 0:
+            self.heat_arrow_label.setText("→")
+        elif I1 > 0:
+            self.heat_arrow_label.setText("←")
+        else:
+            self.heat_arrow_label.setText("")
 
         Q1 = I1 * dt + P1 * dt
         Q2 = I2 * dt + P2 * dt
@@ -480,6 +494,7 @@ class HeatTransfer(QWidget):
         self.elapsed_time = 0
         self.elapsed_time_value.setText("0.0 s")
         self.heat_flow_value.setText("0.0 W")
+        self.heat_arrow_label.setText("")
 
         self.time_history = []
         self.body1_temp_history = []

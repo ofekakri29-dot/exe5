@@ -47,3 +47,5 @@ Bonuses - Heat Transfer Simulation
   With a heater on, it shows "No equilibrium".
 - Heat flow: the window shows how many Watts flow between the bodies right now (sigma * |T2 - T1|).
   It starts high and drops toward 0 as the bodies approach equilibrium.
+- Heat flow arrow: a big arrow between the two bodies shows the direction of the heat flow, from the
+  hot body to the cold one, and turns around if the other body becomes the hotter one.
