@@ -15,6 +15,9 @@ class HeatTransfer(QWidget):
         self.left_body = None
         self.right_body = None
         self.elapsed_time = 0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
 
@@ -278,6 +281,15 @@ class HeatTransfer(QWidget):
 
             self.elapsed_time = 0
             self.elapsed_time_value.setText("0.0 s")
+
+            self.time_history = []
+            self.body1_temp_history = []
+            self.body2_temp_history = []
+
+            self.time_history.append(0)
+            self.body1_temp_history.append(self.left_body.temperature)
+            self.body2_temp_history.append(self.right_body.temperature)
+
             self.start_stop_button.setText("Stop")
             self.timer.start(self.speed_input.value())
 
@@ -286,7 +298,33 @@ class HeatTransfer(QWidget):
             self.start_stop_button.setText("Start")
 
     def timer_method(self):
-        pass
+        sigma = self.conductance_input.value()
+        dt = self.time_step_input.value()
+
+        T1 = self.left_body.temperature
+        T2 = self.right_body.temperature
+
+        I1 = sigma * (T2 - T1)
+        I2 = sigma * (T1 - T2)
+
+        Q1 = I1 * dt
+        Q2 = I2 * dt
+
+        new_T1 = self.left_body.add_heat(Q1)
+        new_T2 = self.right_body.add_heat(Q2)
+
+        self.elapsed_time = self.elapsed_time + dt
+        self.elapsed_time_value.setText(f"{self.elapsed_time:.1f} s")
+
+        self.time_history.append(self.elapsed_time)
+        self.body1_temp_history.append(new_T1)
+        self.body2_temp_history.append(new_T2)
+
+        self.left_temperature_slider.setValue(round(new_T1))
+        self.right_temperature_slider.setValue(round(new_T2))
+
+        self.left_temperature_value.setText(f"{new_T1:.2f} °C")
+        self.right_temperature_value.setText(f"{new_T2:.2f} °C")
 
     def reset_button_method(self):
         pass

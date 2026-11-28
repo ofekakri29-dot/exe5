@@ -80,10 +80,31 @@ class GraphWindow(QWidget):
         self.setLayout(main_layout)
 
     def plot_button_method(self):
-        pass
+        body = self.body_combo.currentText()
+
+        time = self.main_window.time_history
+
+        if body == "Body 1":
+            temperature = self.main_window.body1_temp_history
+            self.ax.plot(time, temperature, color="#dc2626", label="Body 1")
+
+        else:
+            temperature = self.main_window.body2_temp_history
+            self.ax.plot(time, temperature, color="#2563eb", label="Body 2")
+
+        self.ax.set_title("Heat Transfer")
+        self.ax.set_xlabel("Time (s)")
+        self.ax.set_ylabel("Temperature (°C)")
+
+        self.ax.spines["top"].set_visible(False)
+        self.ax.spines["right"].set_visible(False)
+
+        self.ax.legend()
+        self.canvas.draw()
 
     def clear_button_method(self):
-        pass
+        self.ax.clear()
+        self.canvas.draw()
 
     def export_button_method(self):
         pass
