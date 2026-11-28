@@ -15,6 +15,7 @@ class HeatTransfer(QWidget):
         self.left_body = None
         self.right_body = None
         self.elapsed_time = 0
+        self.experiment_number = 0
         self.time_history = []
         self.body1_temp_history = []
         self.body2_temp_history = []
@@ -280,6 +281,7 @@ class HeatTransfer(QWidget):
             )
 
             self.elapsed_time = 0
+            self.experiment_number += 1
             self.elapsed_time_value.setText("0.0 s")
 
             self.time_history = []
