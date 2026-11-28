@@ -119,7 +119,7 @@ class GraphWindow(QWidget):
             f.write("Time (s),Temperature 1 (C),Temperature 2 (C)\n")
 
             for i in range(len(time)):
-                f.write(f"{time[i]},{temp1[i]},{temp2[i]}\n")
+                f.write(f"{time[i]:.3f},{temp1[i]:.2f},{temp2[i]:.2f}\n")
 
         os.startfile(filename)
 
