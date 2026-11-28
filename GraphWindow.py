@@ -88,13 +88,18 @@ class GraphWindow(QWidget):
         experiment = self.main_window.experiment_number
         label = f"{body} - Run {experiment}"
 
+        red_colors = ["#dc2626", "#f97316", "#b91c1c", "#fb7185"]
+        blue_colors = ["#2563eb", "#06b6d4", "#1e3a8a", "#8b5cf6"]
+
+        index = (experiment - 1) % len(red_colors)
+
         if body == "Body 1":
             temperature = self.main_window.body1_temp_history
-            self.ax.plot(time, temperature, color="#dc2626", label=label)
+            self.ax.plot(time, temperature, color=red_colors[index], label=label)
 
         else:
             temperature = self.main_window.body2_temp_history
-            self.ax.plot(time, temperature, color="#2563eb", label=label)
+            self.ax.plot(time, temperature, color=blue_colors[index], label=label)
 
         self.ax.set_title("Heat Transfer")
         self.ax.set_xlabel("Time (s)")
