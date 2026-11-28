@@ -90,6 +90,15 @@ QSlider:disabled {
     background: transparent;
 }
 
+QSlider::groove:horizontal:disabled {
+    background: #cbd5e1;
+}
+
+QSlider::handle:horizontal:disabled {
+    background: #e2e8f0;
+    border: 2px solid #94a3b8;
+}
+
 /* ---------- buttons ---------- */
 QPushButton {
     background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1,

@@ -27,3 +27,7 @@ Bonuses - Heat Transfer Simulation
 - Reset button: stops the simulation and returns everything to the starting state - all the
   fields, sliders, colors, materials and settings, the elapsed time, the collected data,
   the run counter and the graph.
+- Locking the fields while running: during a simulation the sliders, materials, masses and heat
+  capacities are grayed out and cannot be changed, so the screen always matches the running
+  experiment. They unlock when the simulation stops (by the button, automatically, or by Reset),
+  and a heat capacity field stays locked if a material other than "Custom" is selected.

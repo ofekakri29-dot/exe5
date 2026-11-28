@@ -265,6 +265,23 @@ class HeatTransfer(QWidget):
         blue = 255 - red
         self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
+    def set_inputs_enabled(self, enabled):
+        self.left_temperature_slider.setEnabled(enabled)
+        self.right_temperature_slider.setEnabled(enabled)
+
+        self.left_material_combo.setEnabled(enabled)
+        self.right_material_combo.setEnabled(enabled)
+
+        self.left_mass_input.setEnabled(enabled)
+        self.right_mass_input.setEnabled(enabled)
+
+        self.left_heat_capacity_input.setEnabled(enabled)
+        self.right_heat_capacity_input.setEnabled(enabled)
+
+        if enabled:
+            self.left_material_changed()
+            self.right_material_changed()
+
     def left_material_changed(self):
         material = self.left_material_combo.currentText()
 
@@ -300,6 +317,8 @@ class HeatTransfer(QWidget):
                 self.right_temperature_slider.value()
             )
 
+            self.set_inputs_enabled(False)
+
             self.elapsed_time = 0
             self.experiment_number += 1
             self.elapsed_time_value.setText("0.0 s")
@@ -318,6 +337,7 @@ class HeatTransfer(QWidget):
         else:
             self.timer.stop()
             self.start_stop_button.setText("Start")
+            self.set_inputs_enabled(True)
 
     def timer_method(self):
         sigma = self.conductance_input.value()
@@ -354,12 +374,14 @@ class HeatTransfer(QWidget):
             self.timer.stop()
             self.start_stop_button.setChecked(False)
             self.start_stop_button.setText("Start")
+            self.set_inputs_enabled(True)
             self.elapsed_time_value.setText(f"Equilibrium reached: {self.elapsed_time:.1f} s")
 
     def reset_button_method(self):
         self.timer.stop()
         self.start_stop_button.setChecked(False)
         self.start_stop_button.setText("Start")
+        self.set_inputs_enabled(True)
 
         self.left_material_combo.setCurrentText("Custom")
         self.right_material_combo.setCurrentText("Custom")
