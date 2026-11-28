@@ -16,3 +16,6 @@ Bonuses - Heat Transfer Simulation
   compared on the same graph.
 - Zoom and save: drag a rectangle on the graph to zoom in, "Reset Zoom" shows the whole graph
   again, and "Save Graph" saves it as an image.
+- Choosing a material: each body has a material list (Aluminum, Copper, Iron, Water).
+  Choosing a material fills in its real heat capacity and locks the field, so the value
+  always matches the material. Choosing "Custom" unlocks the field for manual input.

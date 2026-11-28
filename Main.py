@@ -16,6 +16,12 @@ class HeatTransfer(QWidget):
         self.right_body = None
         self.elapsed_time = 0
         self.experiment_number = 0
+        self.materials = {
+            "Aluminum": 900,
+            "Copper": 385,
+            "Iron": 450,
+            "Water": 4186
+        }
         self.time_history = []
         self.body1_temp_history = []
         self.body2_temp_history = []
@@ -260,10 +266,24 @@ class HeatTransfer(QWidget):
         self.right_body_box.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def left_material_changed(self):
-        pass
+        material = self.left_material_combo.currentText()
+
+        if material == "Custom":
+            self.left_heat_capacity_input.setEnabled(True)
+
+        else:
+            self.left_heat_capacity_input.setValue(self.materials[material])
+            self.left_heat_capacity_input.setEnabled(False)
 
     def right_material_changed(self):
-        pass
+        material = self.right_material_combo.currentText()
+
+        if material == "Custom":
+            self.right_heat_capacity_input.setEnabled(True)
+
+        else:
+            self.right_heat_capacity_input.setValue(self.materials[material])
+            self.right_heat_capacity_input.setEnabled(False)
 
     def start_stop_button_method(self):
         if self.start_stop_button.isChecked():
