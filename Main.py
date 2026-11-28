@@ -273,12 +273,17 @@ class HeatTransfer(QWidget):
         self.right_heat_capacity_input.valueChanged.connect(self.update_equilibrium)
         self.left_heater_input.valueChanged.connect(self.update_equilibrium)
         self.right_heater_input.valueChanged.connect(self.update_equilibrium)
+        self.speed_input.valueChanged.connect(self.speed_changed)
 
     def make_row(self, label, widget):
         row = QHBoxLayout()
         row.addWidget(label)
         row.addWidget(widget)
         return row
+
+    def speed_changed(self):
+        if self.timer.isActive():
+            self.timer.setInterval(self.speed_input.value())
 
     def update_equilibrium(self):
         if self.timer.isActive():

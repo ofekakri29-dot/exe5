@@ -49,3 +49,7 @@ Bonuses - Heat Transfer Simulation
   It starts high and drops toward 0 as the bodies approach equilibrium.
 - Heat flow arrow: a big arrow between the two bodies shows the direction of the heat flow, from the
   hot body to the cold one, and turns around if the other body becomes the hotter one.
+- Changes while running: the simulation speed ("Update every"), the conductance, the time step
+  and the heater powers can all be changed while the simulation is running, and the change takes
+  effect immediately, without restarting the experiment. Changing the speed only changes how fast
+  the steps are shown on the screen, not the physics.
