@@ -33,6 +33,7 @@ class HeatTransfer(QWidget):
         self.setupUI()
         self.left_temperature_changed()
         self.right_temperature_changed()
+        self.update_equilibrium()
 
     def setupUI(self):
         self.setWindowTitle('Heat Transfer Simulation')
@@ -201,6 +202,10 @@ class HeatTransfer(QWidget):
         self.elapsed_time_value = QLabel('0.0 s')
         self.elapsed_time_value.setObjectName('temperature_value')
 
+        self.equilibrium_label = QLabel('Expected equilibrium:')
+        self.equilibrium_value = QLabel('')
+        self.equilibrium_value.setObjectName('temperature_value')
+
         middle_layout = QVBoxLayout()
         middle_layout.addWidget(self.settings_label)
         middle_layout.addLayout(self.make_row(self.conductance_label, self.conductance_input))
@@ -209,6 +214,7 @@ class HeatTransfer(QWidget):
         middle_layout.addWidget(self.auto_stop_checkbox)
         middle_layout.addLayout(self.make_row(self.auto_stop_label, self.auto_stop_input))
         middle_layout.addLayout(self.make_row(self.elapsed_time_label, self.elapsed_time_value))
+        middle_layout.addLayout(self.make_row(self.equilibrium_label, self.equilibrium_value))
         middle_layout.addStretch()
 
         bodies_layout = QHBoxLayout()
@@ -245,11 +251,47 @@ class HeatTransfer(QWidget):
         main_layout.addLayout(buttons_layout)
         self.setLayout(main_layout)
 
+        self.left_material_combo.setCurrentText('Aluminum')
+        self.right_material_combo.setCurrentText('Copper')
+
+        self.left_temperature_slider.valueChanged.connect(self.update_equilibrium)
+        self.right_temperature_slider.valueChanged.connect(self.update_equilibrium)
+        self.left_mass_input.valueChanged.connect(self.update_equilibrium)
+        self.right_mass_input.valueChanged.connect(self.update_equilibrium)
+        self.left_heat_capacity_input.valueChanged.connect(self.update_equilibrium)
+        self.right_heat_capacity_input.valueChanged.connect(self.update_equilibrium)
+        self.left_heater_input.valueChanged.connect(self.update_equilibrium)
+        self.right_heater_input.valueChanged.connect(self.update_equilibrium)
+
     def make_row(self, label, widget):
         row = QHBoxLayout()
         row.addWidget(label)
         row.addWidget(widget)
         return row
+
+    def update_equilibrium(self):
+        if self.timer.isActive():
+            return
+
+        P1 = self.left_heater_input.value()
+        P2 = self.right_heater_input.value()
+
+        if P1 > 0 or P2 > 0:
+            self.equilibrium_value.setText("No equilibrium")
+            return
+
+        m1 = self.left_mass_input.value()
+        m2 = self.right_mass_input.value()
+
+        c1 = self.left_heat_capacity_input.value()
+        c2 = self.right_heat_capacity_input.value()
+
+        T1 = self.left_temperature_slider.value()
+        T2 = self.right_temperature_slider.value()
+
+        T_eq = (m1 * c1 * T1 + m2 * c2 * T2) / (m1 * c1 + m2 * c2)
+
+        self.equilibrium_value.setText(f"{T_eq:.2f} °C")
 
     def left_temperature_changed(self):
         temperature = self.left_temperature_slider.value()
@@ -402,8 +444,8 @@ class HeatTransfer(QWidget):
         self.start_stop_button.setText("Start")
         self.set_inputs_enabled(True)
 
-        self.left_material_combo.setCurrentText("Custom")
-        self.right_material_combo.setCurrentText("Custom")
+        self.left_material_combo.setCurrentText("Aluminum")
+        self.right_material_combo.setCurrentText("Copper")
 
         self.left_mass_input.setValue(2)
         self.right_mass_input.setValue(1)

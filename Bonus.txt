@@ -19,6 +19,7 @@ Bonuses - Heat Transfer Simulation
 - Choosing a material: each body has a material list (Aluminum, Copper, Iron, Water).
   Choosing a material fills in its real heat capacity and locks the field, so the value
   always matches the material. Choosing "Custom" unlocks the field for manual input.
+  The app starts with Aluminum for Body 1 and Copper for Body 2.
 - Automatic stop: the "Stop automatically" box is unchecked at the start, so by default the
   simulation stops only with the Start/Stop button. When the box is checked, the simulation
   stops by itself once the temperature difference between the bodies is smaller than the chosen
@@ -38,3 +39,9 @@ Bonuses - Heat Transfer Simulation
 - Temperature limits: with a heater, a body could get hotter than the slider allows. The temperature
   is kept between 0 and 200 °C, in the body itself and on the screen, so the slider, the number
   and the color always show the real temperature.
+- Expected equilibrium: before starting, the window shows the temperature that both bodies will
+  reach, calculated from conservation of energy:
+  T_eq = (m1*c1*T1 + m2*c2*T2) / (m1*c1 + m2*c2).
+  It updates whenever a temperature, mass, material or heat capacity changes, and stays fixed while
+  the simulation runs, so you can see that the simulation reaches exactly this temperature.
+  With a heater on, it shows "No equilibrium".
