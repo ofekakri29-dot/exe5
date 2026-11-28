@@ -206,6 +206,10 @@ class HeatTransfer(QWidget):
         self.equilibrium_value = QLabel('')
         self.equilibrium_value.setObjectName('temperature_value')
 
+        self.heat_flow_label = QLabel('Heat flow:')
+        self.heat_flow_value = QLabel('0.0 W')
+        self.heat_flow_value.setObjectName('temperature_value')
+
         middle_layout = QVBoxLayout()
         middle_layout.addWidget(self.settings_label)
         middle_layout.addLayout(self.make_row(self.conductance_label, self.conductance_input))
@@ -215,6 +219,7 @@ class HeatTransfer(QWidget):
         middle_layout.addLayout(self.make_row(self.auto_stop_label, self.auto_stop_input))
         middle_layout.addLayout(self.make_row(self.elapsed_time_label, self.elapsed_time_value))
         middle_layout.addLayout(self.make_row(self.equilibrium_label, self.equilibrium_value))
+        middle_layout.addLayout(self.make_row(self.heat_flow_label, self.heat_flow_value))
         middle_layout.addStretch()
 
         bodies_layout = QHBoxLayout()
@@ -364,6 +369,7 @@ class HeatTransfer(QWidget):
             self.elapsed_time = 0
             self.experiment_number += 1
             self.elapsed_time_value.setText("0.0 s")
+            self.heat_flow_value.setText("0.0 W")
 
             self.time_history = []
             self.body1_temp_history = []
@@ -393,6 +399,8 @@ class HeatTransfer(QWidget):
 
         I1 = sigma * (T2 - T1)
         I2 = sigma * (T1 - T2)
+
+        self.heat_flow_value.setText(f"{abs(I1):.1f} W")
 
         Q1 = I1 * dt + P1 * dt
         Q2 = I2 * dt + P2 * dt
@@ -471,6 +479,7 @@ class HeatTransfer(QWidget):
 
         self.elapsed_time = 0
         self.elapsed_time_value.setText("0.0 s")
+        self.heat_flow_value.setText("0.0 W")
 
         self.time_history = []
         self.body1_temp_history = []

@@ -45,3 +45,5 @@ Bonuses - Heat Transfer Simulation
   It updates whenever a temperature, mass, material or heat capacity changes, and stays fixed while
   the simulation runs, so you can see that the simulation reaches exactly this temperature.
   With a heater on, it shows "No equilibrium".
+- Heat flow: the window shows how many Watts flow between the bodies right now (sigma * |T2 - T1|).
+  It starts high and drops toward 0 as the bodies approach equilibrium.
