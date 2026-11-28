@@ -1,0 +1,18 @@
+Bonuses - Heat Transfer Simulation
+
+- Special design: a separate style.qss file for all the windows, with gradient backgrounds,
+  a temperature colored gradient on the sliders, rounded body boxes, and a Start/Stop button
+  that is green when ready and turns red while the simulation runs.
+- Elapsed time: the main window shows how much simulation time has passed, updated on every tick.
+- Comparing experiments: every run gets a number, and each plotted line is labeled with the body
+  and the run number (for example "Body 1 - Run 2"). Every run also gets its own pair of colors,
+  a shade of red for Body 1 and a shade of blue for Body 2:
+    Run 1: red        / blue
+    Run 2: orange     / light blue
+    Run 3: dark red   / dark blue
+    Run 4: pink       / purple
+    Run 5 and on: the colors start again from Run 1
+  The same body in the same run always gets the same color, so several experiments can be
+  compared on the same graph.
+- Zoom and save: drag a rectangle on the graph to zoom in, "Reset Zoom" shows the whole graph
+  again, and "Save Graph" saves it as an image.
