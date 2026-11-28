@@ -343,19 +343,38 @@ class HeatTransfer(QWidget):
         sigma = self.conductance_input.value()
         dt = self.time_step_input.value()
 
+        P1 = self.left_heater_input.value()
+        P2 = self.right_heater_input.value()
+
         T1 = self.left_body.temperature
         T2 = self.right_body.temperature
 
         I1 = sigma * (T2 - T1)
         I2 = sigma * (T1 - T2)
 
-        Q1 = I1 * dt
-        Q2 = I2 * dt
+        Q1 = I1 * dt + P1 * dt
+        Q2 = I2 * dt + P2 * dt
 
         new_T1 = self.left_body.add_heat(Q1)
         new_T2 = self.right_body.add_heat(Q2)
 
-        self.elapsed_time = self.elapsed_time + dt
+        if new_T1 > 200:
+            new_T1 = 200
+            self.left_body.temperature = 200
+
+        if new_T1 < 0:
+            new_T1 = 0
+            self.left_body.temperature = 0
+
+        if new_T2 > 200:
+            new_T2 = 200
+            self.right_body.temperature = 200
+
+        if new_T2 < 0:
+            new_T2 = 0
+            self.right_body.temperature = 0
+
+        self.elapsed_time += dt
         self.elapsed_time_value.setText(f"{self.elapsed_time:.1f} s")
 
         self.time_history.append(self.elapsed_time)
@@ -370,7 +389,7 @@ class HeatTransfer(QWidget):
 
         difference = abs(new_T1 - new_T2)
 
-        if self.auto_stop_checkbox.isChecked() and difference < self.auto_stop_input.value():
+        if self.auto_stop_checkbox.isChecked() and difference < self.auto_stop_input.value() and P1 == 0 and P2 == 0:
             self.timer.stop()
             self.start_stop_button.setChecked(False)
             self.start_stop_button.setText("Start")

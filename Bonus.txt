@@ -23,7 +23,8 @@ Bonuses - Heat Transfer Simulation
   simulation stops only with the Start/Stop button. When the box is checked, the simulation
   stops by itself once the temperature difference between the bodies is smaller than the chosen
   limit (0.1 °C by default), the Start/Stop button returns to "Start", and the window shows the
-  time it took to reach equilibrium.
+  time it took to reach equilibrium. The automatic stop works only when both heaters are off,
+  because with a heater on, heat keeps coming in and there is no real equilibrium.
 - Reset button: stops the simulation and returns everything to the starting state - all the
   fields, sliders, colors, materials and settings, the elapsed time, the collected data,
   the run counter and the graph.
@@ -31,3 +32,9 @@ Bonuses - Heat Transfer Simulation
   capacities are grayed out and cannot be changed, so the screen always matches the running
   experiment. They unlock when the simulation stops (by the button, automatically, or by Reset),
   and a heat capacity field stays locked if a material other than "Custom" is selected.
+- Heaters: each body has a heater with a power in Watts (0 W by default, which means no heater).
+  On every step the heater adds P * dt Joules to its body, on top of the heat that flows between
+  the bodies. The heater can be changed while the simulation is running.
+- Temperature limits: with a heater, a body could get hotter than the slider allows. The temperature
+  is kept between 0 and 200 °C, in the body itself and on the screen, so the slider, the number
+  and the color always show the real temperature.
