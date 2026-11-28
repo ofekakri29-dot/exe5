@@ -1,3 +1,5 @@
+import os
+
 from PySide6.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QComboBox,
                                QVBoxLayout, QHBoxLayout)
 from PySide6.QtCore import Qt
@@ -107,7 +109,19 @@ class GraphWindow(QWidget):
         self.canvas.draw()
 
     def export_button_method(self):
-        pass
+        filename = "data.csv"
+
+        time = self.main_window.time_history
+        temp1 = self.main_window.body1_temp_history
+        temp2 = self.main_window.body2_temp_history
+
+        with open(filename, "w") as f:
+            f.write("Time (s),Temperature 1 (C),Temperature 2 (C)\n")
+
+            for i in range(len(time)):
+                f.write(f"{time[i]},{temp1[i]},{temp2[i]}\n")
+
+        os.startfile(filename)
 
 
 if __name__ == '__main__':
