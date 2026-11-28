@@ -348,6 +348,14 @@ class HeatTransfer(QWidget):
         self.left_temperature_value.setText(f"{new_T1:.2f} °C")
         self.right_temperature_value.setText(f"{new_T2:.2f} °C")
 
+        difference = abs(new_T1 - new_T2)
+
+        if self.auto_stop_checkbox.isChecked() and difference < self.auto_stop_input.value():
+            self.timer.stop()
+            self.start_stop_button.setChecked(False)
+            self.start_stop_button.setText("Start")
+            self.elapsed_time_value.setText(f"Equilibrium reached: {self.elapsed_time:.1f} s")
+
     def reset_button_method(self):
         pass
 
